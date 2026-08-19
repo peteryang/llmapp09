@@ -59,19 +59,19 @@ jobs:
 
       - name: Run DeepEval classify tests
         working-directory: deepeval-tests
-        run: deepeval test run test_classify.py -v
+        run: python -m pytest test_classify.py -v
 
       - name: Run DeepEval sentiment tests
         working-directory: deepeval-tests
-        run: deepeval test run test_sentiment.py -v
+        run: python -m pytest test_sentiment.py -v
 
       - name: Run DeepEval summarize tests
         working-directory: deepeval-tests
-        run: deepeval test run test_summarize.py -v
+        run: python -m pytest test_summarize.py -v
 
       - name: Run DeepEval intent tests
         working-directory: deepeval-tests
-        run: deepeval test run test_intent.py -v
+        run: python -m pytest test_intent.py -v
 
       - name: Tear down backend
         if: always()
