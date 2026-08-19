@@ -13,7 +13,7 @@ from deepeval.metrics import GEval
 from deepeval.dataset import EvaluationDataset
 
 from api_client import analyze_sentiment
-from conftest import json_schema_metric, output_correctness_metric, answer_relevancy_metric
+from conftest import answer_relevancy_metric, judge_model, json_schema_metric, output_correctness_metric
 
 
 # ---------------------------------------------------------------------------
@@ -131,6 +131,7 @@ sentiment_correctness_metric = GEval(
         LLMTestCaseParams.ACTUAL_OUTPUT,
         LLMTestCaseParams.EXPECTED_OUTPUT,
     ],
+    model=judge_model,
     threshold=0.7,
 )
 
@@ -146,6 +147,7 @@ sentiment_emotion_metric = GEval(
         LLMTestCaseParams.INPUT,
         LLMTestCaseParams.ACTUAL_OUTPUT,
     ],
+    model=judge_model,
     threshold=0.6,
 )
 

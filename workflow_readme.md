@@ -21,7 +21,7 @@
   - Jobs: Single job that installs Python deps, starts the backend via docker compose, waits for health, runs all 4 DeepEval test suites, then tears down
   - Pipeline: LLM evaluation pipeline using Python 3.12 + DeepEval
   judge model
-  - Required secrets: OLLAMA_API_KEY, OLLAMA_BASE_URL, OPENAI_API_KEY
+  - Required secrets: OLLAMA_API_KEY, OLLAMA_BASE_URL
   Required GitHub Repository Secrets
   You'll need to add these secrets in your repo settings (Settings >
   Secrets and variables > Actions):
@@ -33,9 +33,9 @@
   Used By: promptfoo, deepeval
   Purpose: Ollama cloud endpoint URL
   ────────────────────────────────────────
-  Secret: OPENAI_API_KEY
+  Variable: DEEPEVAL_JUDGE_MODEL
   Used By: deepeval only
-  Purpose: DeepEval's judge LLM for evaluation metrics
+  Purpose: Selects the Ollama model used as DeepEval's judge LLM
 
 ## Updated pipeline stages
 

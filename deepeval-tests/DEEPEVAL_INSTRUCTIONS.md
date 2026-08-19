@@ -49,8 +49,10 @@
   # 1. Install dependencies
   pip install -r requirements.txt
 
-  # 2. Set OpenAI API key (used as the evaluation judge LLM)
-  export OPENAI_API_KEY="your-openai-api-key"
+  # 2. Set Ollama credentials (used both by the app and the DeepEval judge LLM)
+  export OLLAMA_API_KEY="your-ollama-api-key"
+  export OLLAMA_BASE_URL="https://ollama.com"
+  export DEEPEVAL_JUDGE_MODEL="mistral-large-3:675b"
 
   # 3. Make sure the Spring Boot app is running on localhost:8080
 
@@ -68,4 +70,6 @@
   # Verbose output
   deepeval test run test_classify.py -v
 
-  The tests call each endpoint live on localhost:8080, then use OpenAI (as the judge LLM) to evaluate whether the responses are correct, relevant, properly structured, and free of hallucinations.
+  The tests call each endpoint live on localhost:8080, then use the configured
+  Ollama judge model to evaluate whether the responses are correct, relevant,
+  properly structured, and free of hallucinations.
