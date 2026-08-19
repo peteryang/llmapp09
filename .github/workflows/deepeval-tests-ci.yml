@@ -18,7 +18,7 @@ on:
 env:
   OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
   OLLAMA_BASE_URL: ${{ secrets.OLLAMA_BASE_URL }}
-  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  DEEPEVAL_JUDGE_MODEL: mistral-large-3:675b
 
 jobs:
   deepeval:
