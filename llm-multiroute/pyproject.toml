@@ -1,0 +1,25 @@
+[project]
+name = "llmapp09-llm-multiroute"
+version = "0.1.0"
+description = "FastAPI multi-route backend for AI text analysis with guardrails and langfuse"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.32.1",
+    "httpx>=0.28,<0.29",
+    "pydantic>=2.10,<3",
+    "python-dotenv==1.0.1",
+    "langfuse>=2.0.0",
+    "guardrails-ai>=0.10.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"

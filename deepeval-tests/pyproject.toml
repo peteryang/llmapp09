@@ -1,0 +1,13 @@
+[project]
+name = "llmapp09-deepeval-tests"
+version = "0.1.0"
+description = "Deepeval LLM evaluation tests for AI text analysis endpoints"
+requires-python = ">=3.10"
+dependencies = [
+    "deepeval>=2.0.0",
+    "requests>=2.31.0",
+    "pytest>=7.4.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
